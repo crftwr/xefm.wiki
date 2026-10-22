@@ -1,6 +1,7 @@
 **[[Home]]**
 
 - [[Extensions]]
+- [[Recipes]]
 
 **Docs**
 

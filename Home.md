@@ -9,6 +9,8 @@ part of XeFM itself.
 
 - **[[Extensions]]**: extension packages you can install, official and from
   the community, and where to start writing your own.
+- **[[Recipes]]**: worked examples and configuration snippets for getting
+  things done with XeFM.
 
 ## Elsewhere
 
