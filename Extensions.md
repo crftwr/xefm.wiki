@@ -17,7 +17,13 @@ the same public API as anyone else's, so they are also examples to copy.
 
 | Extension | What it does | Needs | Install |
 |---|---|---|---|
+| [Classic Blue](https://github.com/crftwr/xefm-extensions/tree/main/classic-blue) | A theme in the classic dual-pane look: blue background, cyan files, white folders, a yellow cursor cue. Colors only, so the terminal and the desktop app look the same. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/classic-blue` |
 | [Compute Hash](https://github.com/crftwr/xefm-extensions/tree/main/compute-hash) | MD5, SHA-1, SHA-256, SHA-512 or BLAKE2b digests of the selected files, computed in the background and shown in `sha256sum` form, ready to copy. Works on SSH, S3 and inside archives. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/compute-hash` |
+| [Images to PDF](https://github.com/crftwr/xefm-extensions/tree/main/images-to-pdf) | Combines the selected images into one PDF in the other pane's folder, one page per image, turned upright by their EXIF orientation. Pictures can come from SSH, S3 or an archive. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/images-to-pdf` |
+| [Line Count](https://github.com/crftwr/xefm-extensions/tree/main/line-count) | Lines, words and characters of the selected files — or of everything in a selected folder, skipping hidden ones — as a table, longest file first, with copyable totals. Works on SSH, S3 and inside archives. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/line-count` |
+| [S3 Share](https://github.com/crftwr/xefm-extensions/tree/main/s3-share) | Copies a time-limited HTTPS link (presigned URL) to an S3 object: 1 hour, 1 day or 7 days, signed with the AWS credentials XeFM uses. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/s3-share` |
+| [Size & Date Filters](https://github.com/crftwr/xefm-extensions/tree/main/size-date-filters) | Filter-dialog rows for files over 100 MB or 1 GB, modified today, or modified in the last 7 days. | XeFM 1.9.0 | `xefm ext install github:crftwr/xefm-extensions/size-date-filters` |
+| [Unblock Files](https://github.com/crftwr/xefm-extensions/tree/main/unblock-files) | Removes the downloaded-from-the-internet mark (Mark of the Web) from the selected files, like Explorer's Unblock, after showing where they came from. | XeFM 1.9.0, Windows | `xefm ext install github:crftwr/xefm-extensions/unblock-files` |
 
 ## Community extensions
 
