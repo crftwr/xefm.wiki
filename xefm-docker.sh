@@ -67,6 +67,27 @@ for m in $ALWAYS_MOUNT; do
   mounts="$mounts -v $m"
 done
 
+# Runs in the container in place of xefm. A Find Similar Files scan goes on
+# after XeFM quits, but the container ends when this script does, and every
+# process left in it is killed. So wait for the scans to finish; Ctrl-C
+# stops them the way they stop themselves, keeping the groups found so far.
+RUN_XEFM='
+scans() {
+  for p in /proc/[0-9]*; do
+    case $(cat "$p/comm" 2>/dev/null) in
+      python*) grep -qa similar_files "$p/cmdline" 2>/dev/null && echo "${p#/proc/}" ;;
+    esac
+  done
+}
+xefm "$@"; status=$?
+if [ -n "$(scans)" ]; then
+  echo "Waiting for Find Similar Files to finish. Ctrl-C stops it and keeps what it has found."
+  trap "kill -INT \$(scans) 2>/dev/null; echo Stopping..." INT
+  while [ -n "$(scans)" ]; do sleep 1; done
+fi
+exit $status
+'
+
 # $mounts and $panes are unquoted on purpose: they split into words.
 # shellcheck disable=SC2086
 exec docker run -it --rm --detach-keys=ctrl-^ \
@@ -74,4 +95,4 @@ exec docker run -it --rm --detach-keys=ctrl-^ \
   -e TERM -e COLORTERM -e TERM_PROGRAM -e KITTY_WINDOW_ID \
   -e KONSOLE_VERSION -e TZ \
   $mounts \
-  "$IMAGE" $panes
+  --entrypoint sh "$IMAGE" -c "$RUN_XEFM" xefm $panes
