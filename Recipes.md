@@ -12,6 +12,11 @@ installable packages, see [[Extensions]].
 - **[[Search with Everything]]** (Windows): run Everything's command-line
   search from XeFM and work on the results in a pane.
 
+## Running XeFM
+
+- **[[Run XeFM in Docker]]**: build an image with XeFM, ffmpeg and the other
+  tools its features call, and start it with the folders you name mounted.
+
 ## Suggesting a recipe
 
 Post it in the
