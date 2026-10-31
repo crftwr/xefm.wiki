@@ -12,6 +12,11 @@ installable packages, see [[Extensions]].
 - **[[Search with Everything]]** (Windows): run Everything's command-line
   search from XeFM and work on the results in a pane.
 
+## The file list
+
+- **[[Spot NFD File Names]]**: mark names stored decomposed (NFD), as Macs
+  often write them, select them and rename them to NFC.
+
 ## Running XeFM
 
 - **[[Run XeFM in Docker]]**: build an image with XeFM, ffmpeg and the other
