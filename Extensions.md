@@ -30,12 +30,12 @@ the same public API as anyone else's, so they are also examples to copy.
 
 ## Community extensions
 
-None are listed yet. If you have written one, see
+If you have written one, see
 [Adding yours to this page](#adding-yours-to-this-page) below.
 
 | Extension | Author | What it does | Source |
 |---|---|---|---|
-| | | | |
+| [Registry Path](https://github.com/crftwr/xefm/discussions/832) | [@SinisterSoftware](https://github.com/SinisterSoftware) | Browses the Windows Registry read-only as `reg://` folders — keys as folders, values as files you can view — with type and data columns, and opens the current key in regedit. Windows only; its messages are in Japanese. | the zip attached to the discussion |
 
 ## Installing
 
