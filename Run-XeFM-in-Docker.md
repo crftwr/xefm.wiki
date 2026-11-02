@@ -1,7 +1,6 @@
 The terminal app runs in a Docker container like in any terminal. This recipe
 builds an image with XeFM and the programs some of its features call
-(ffmpeg and `fpcalc` for **Find Similar Files** on videos and audio, and
-numpy so it groups a large video library in minutes rather than an hour;
+(ffmpeg and `fpcalc` for **Find Similar Files** on videos and audio,
 libarchive for `.7z`, `.rar` and `.iso`), then starts XeFM in it with the
 folders you name mounted. Use it to try XeFM without installing Python, or to
 keep those tools off the host.
@@ -89,7 +88,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /home/xefm && chmod 1777 /home/xefm
 ARG XEFM_BUILD=
-RUN pip install --no-cache-dir xefm numpy
+RUN pip install --no-cache-dir xefm
 ENV HOME=/home/xefm LANG=C.UTF-8
 ENTRYPOINT ["xefm"]
 EOF

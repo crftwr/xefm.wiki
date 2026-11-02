@@ -60,7 +60,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /home/xefm && chmod 1777 /home/xefm
 ARG XEFM_BUILD=
-RUN pip install --no-cache-dir xefm numpy
+RUN pip install --no-cache-dir xefm
 ENV HOME=/home/xefm LANG=C.UTF-8
 ENTRYPOINT ["xefm"]
 EOF
