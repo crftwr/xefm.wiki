@@ -1,9 +1,10 @@
 #!/bin/sh
 # Run XeFM in Docker with the given folders mounted.
-# Usage: xefm-docker.sh [--update] [DIR[:PATH] ...]
+# Usage: xefm-docker.sh [--update | --rebuild] [DIR[:PATH] ...]
 # DIR is mounted at PATH in the container, or at its own path without one.
 # The first DIR opens in the left pane, the second in the right.
-# --update rebuilds the image with the latest XeFM before starting.
+# --update installs the latest XeFM in the image before starting.
+# --rebuild builds the whole image again, system packages included.
 set -e
 
 IMAGE=xefm
@@ -16,10 +17,10 @@ ALWAYS_MOUNT="
 "
 
 build=
-if [ "$1" = --update ]; then
-  build="--pull --no-cache"
-  shift
-fi
+case $1 in
+  --update)  build="--build-arg XEFM_BUILD=$(date +%s)"; shift ;;
+  --rebuild) build="--pull --no-cache"; shift ;;
+esac
 
 # Mount each folder at the path given after its colon, or at the same path
 # it has on the host. With none given, nothing of the host is mounted and
@@ -44,8 +45,10 @@ for arg in "$@"; do
 done
 [ -n "$left" ] && panes="--left $left --right ${right:-$left}"
 
-# Build the image the first time, or on --update. The build prints its
-# progress as it goes; installing ffmpeg and XeFM takes a few minutes.
+# Build the image the first time, or on --update or --rebuild. The build
+# prints its progress as it goes; installing ffmpeg and XeFM takes a few
+# minutes. --update gives XEFM_BUILD a new value, and Docker then runs again
+# only the steps after it: the system packages are reused as they are.
 if [ -n "$build" ] || ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "Building the $IMAGE image..." >&2
   # shellcheck disable=SC2086
@@ -55,8 +58,9 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ffmpeg libchromaprint-tools libarchive-tools \
  && rm -rf /var/lib/apt/lists/* \
- && pip install --no-cache-dir xefm \
  && mkdir -p /home/xefm && chmod 1777 /home/xefm
+ARG XEFM_BUILD=
+RUN pip install --no-cache-dir xefm numpy
 ENV HOME=/home/xefm LANG=C.UTF-8
 ENTRYPOINT ["xefm"]
 EOF

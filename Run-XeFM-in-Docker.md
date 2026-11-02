@@ -1,6 +1,7 @@
 The terminal app runs in a Docker container like in any terminal. This recipe
 builds an image with XeFM and the programs some of its features call
-(ffmpeg and `fpcalc` for **Find Similar Files** on videos and audio,
+(ffmpeg and `fpcalc` for **Find Similar Files** on videos and audio, and
+numpy so it groups a large video library in minutes rather than an hour;
 libarchive for `.7z`, `.rar` and `.iso`), then starts XeFM in it with the
 folders you name mounted. Use it to try XeFM without installing Python, or to
 keep those tools off the host.
@@ -28,10 +29,11 @@ This is what `xefm-docker.sh` holds. Read it before you run it.
 ```sh
 #!/bin/sh
 # Run XeFM in Docker with the given folders mounted.
-# Usage: xefm-docker.sh [--update] [DIR[:PATH] ...]
+# Usage: xefm-docker.sh [--update | --rebuild] [DIR[:PATH] ...]
 # DIR is mounted at PATH in the container, or at its own path without one.
 # The first DIR opens in the left pane, the second in the right.
-# --update rebuilds the image with the latest XeFM before starting.
+# --update installs the latest XeFM in the image before starting.
+# --rebuild builds the whole image again, system packages included.
 set -e
 
 IMAGE=xefm
@@ -44,10 +46,10 @@ ALWAYS_MOUNT="
 "
 
 build=
-if [ "$1" = --update ]; then
-  build="--pull --no-cache"
-  shift
-fi
+case $1 in
+  --update)  build="--build-arg XEFM_BUILD=$(date +%s)"; shift ;;
+  --rebuild) build="--pull --no-cache"; shift ;;
+esac
 
 # Mount each folder at the path given after its colon, or at the same path
 # it has on the host. With none given, nothing of the host is mounted and
@@ -72,8 +74,10 @@ for arg in "$@"; do
 done
 [ -n "$left" ] && panes="--left $left --right ${right:-$left}"
 
-# Build the image the first time, or on --update. The build prints its
-# progress as it goes; installing ffmpeg and XeFM takes a few minutes.
+# Build the image the first time, or on --update or --rebuild. The build
+# prints its progress as it goes; installing ffmpeg and XeFM takes a few
+# minutes. --update gives XEFM_BUILD a new value, and Docker then runs again
+# only the steps after it: the system packages are reused as they are.
 if [ -n "$build" ] || ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "Building the $IMAGE image..." >&2
   # shellcheck disable=SC2086
@@ -83,8 +87,9 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ffmpeg libchromaprint-tools libarchive-tools \
  && rm -rf /var/lib/apt/lists/* \
- && pip install --no-cache-dir xefm \
  && mkdir -p /home/xefm && chmod 1777 /home/xefm
+ARG XEFM_BUILD=
+RUN pip install --no-cache-dir xefm numpy
 ENV HOME=/home/xefm LANG=C.UTF-8
 ENTRYPOINT ["xefm"]
 EOF
@@ -171,6 +176,17 @@ script with `--update`:
 ```sh
 ./xefm-docker.sh --update ~/Videos ~/Music
 ```
+
+This installs XeFM again and reuses the rest of the image (ffmpeg and the
+other system packages), so it takes about as long as `pip install` alone.
+To update those as well, from a newer Python base image, use `--rebuild`,
+which builds the whole image again as the first run did.
+
+After downloading a new version of the script, run it once with `--update`
+so the image follows it. The first `--update` after a change to the
+script's image steps rebuilds the whole image; the ones after it are quick
+again. Each update leaves the previous image behind, unnamed;
+`docker image prune` removes those.
 
 ## Notes
 
