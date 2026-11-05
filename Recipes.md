@@ -21,6 +21,8 @@ installable packages, see [[Extensions]].
 
 - **[[Run XeFM in Docker]]**: build an image with XeFM, ffmpeg and the other
   tools its features call, and start it with the folders you name mounted.
+- **[[Reduce Motion in the Terminal]]**: turn animations off in the terminal
+  only, and keep them in desktop mode.
 
 ## Suggesting a recipe
 
