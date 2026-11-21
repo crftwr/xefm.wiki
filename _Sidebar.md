@@ -2,6 +2,7 @@
 
 - [[Extensions]]
 - [[Recipes]]
+- [[AI agents|AI-agents]]
 
 **Docs**
 
