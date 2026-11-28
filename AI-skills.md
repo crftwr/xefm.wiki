@@ -28,7 +28,7 @@ beside the official extension packages.
 
 | Skill | What it does | Needs | Source |
 |---|---|---|---|
-| image-resize | Resizes or converts the selected images in bulk: to a preset (854x480, 1366x768, 1920x1080, 320x568), a custom size, a percentage or a longest side. It can fit inside, fill and crop, or stretch, and never enlarges unless asked. It applies the EXIF orientation, converts to JPEG, PNG or WebP with a quality setting, and can strip metadata such as location. The results go to the other pane's folder by default, or beside the originals, into a subfolder, or in place of the originals (which go to the trash first). Local images only. | [uv](https://docs.astral.sh/uv/) (it fetches Pillow) | [crftwr/xefm-extensions](https://github.com/crftwr/xefm-extensions/tree/main/skills/image-resize) |
+| image-resize | Resizes or converts the selected images in bulk: to a preset (854x480, 1366x768, 1920x1080, 320x568), a custom size, a percentage or a longest side. It can fit inside, fill and crop, or stretch, and never enlarges unless asked. It applies the EXIF orientation, converts to JPEG, PNG or WebP with a quality setting, and can strip metadata such as location. It asks whether to save the results beside the originals under new names or in the other pane's folder; on request, into a subfolder or in place of the originals (which go to the trash first). Local images only. | [uv](https://docs.astral.sh/uv/) (it fetches Pillow) | [crftwr/xefm-extensions](https://github.com/crftwr/xefm-extensions/tree/main/skills/image-resize) |
 
 ## Community skills
 
