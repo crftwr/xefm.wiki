@@ -11,6 +11,10 @@ part of XeFM itself.
   the community, and where to start writing your own.
 - **[[Recipes]]**: worked examples and configuration snippets for getting
   things done with XeFM.
+- **[[AI agents|AI-agents]]**: the AI coding agents XeFM opens beside the
+  file manager, and `AGENTS` entries for agents without a preset.
+- **[[AI skills|AI-skills]]**: skills for those agents, each one job you can
+  run on the selection, and how to install and write them.
 
 ## Elsewhere
 
